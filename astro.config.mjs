@@ -7,6 +7,13 @@ import icon from "astro-icon";
 export default defineConfig({
   site: "https://exusiai101.github.io",
   integrations: [icon({ include: { ph: ["*"] } })],
+  markdown: {
+    // Both themes are emitted as CSS variables; global.css chooses between them.
+    shikiConfig: {
+      themes: { light: "github-light", dark: "github-dark" },
+      defaultColor: false,
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

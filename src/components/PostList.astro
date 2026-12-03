@@ -1,0 +1,55 @@
+---
+import { formatDate, postPath, type Post } from "../lib/posts";
+
+interface Props {
+	posts: Post[];
+	// Off when the surrounding section already states the year.
+	withYear?: boolean;
+	headingLevel?: "h2" | "h3";
+}
+
+const { posts, withYear = true, headingLevel: Heading = "h3" } = Astro.props;
+---
+
+<ul>
+	{
+		posts.map((post, index) => (
+			<li
+				style={`--index:${index}`}
+				class:list={["reveal", index > 0 && "border-t border-line"]}
+			>
+				<a
+					href={postPath(post)}
+					class="group grid grid-cols-1 gap-2 py-7 sm:grid-cols-12 sm:gap-8"
+				>
+					<time
+						datetime={post.data.date.toISOString().slice(0, 10)}
+						class="meta sm:col-span-3 sm:pt-1"
+					>
+						{formatDate(post.data.date, withYear)}
+					</time>
+					<div class="sm:col-span-9">
+						<Heading class="font-serif text-2xl tracking-[-0.02em] text-ink transition-colors duration-200 group-hover:text-accent">
+							{post.data.title}
+						</Heading>
+						<p class="mt-2 max-w-[60ch] text-sm text-ink-soft">
+							{post.data.summary}
+						</p>
+						{(post.data.draft || post.data.tags.length > 0) && (
+							<p class="meta mt-3 flex flex-wrap items-center gap-3 uppercase">
+								{post.data.draft && (
+									<span class="tag bg-tag-option-bg text-tag-option-fg">
+										Draft
+									</span>
+								)}
+								{post.data.tags.map((tag) => (
+									<span>{tag}</span>
+								))}
+							</p>
+						)}
+					</div>
+				</a>
+			</li>
+		))
+	}
+</ul>

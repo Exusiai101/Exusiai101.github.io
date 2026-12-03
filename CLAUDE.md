@@ -17,10 +17,14 @@ No test or lint script. `npm run build` is the only check.
 
 ## Architecture
 
-Two mostly independent things:
+Mostly independent things:
 
 - **Profile site** - `src/pages/index.astro` + `src/components/*.astro`. All copy
   lives in `src/data/profile.ts`; edit strings there, not markup.
+- **Blog** - Markdown in `src/content/blog/` (schema in
+  `src/content.config.ts`), pages in `src/pages/blog/`, feed at `/rss.xml`.
+  Posts with `draft: true` render under `npm run dev` only. Article styling is
+  the `.prose` block in `global.css`.
 - **UWA unit graph** - `src/pages/uwa-units/index.astro` (markup, controls,
   legend) + `src/scripts/uwa-graph.ts` (all behaviour: fetch, cytoscape,
   layout, detail panel). Data is static JSON in `public/uwa-units/`.

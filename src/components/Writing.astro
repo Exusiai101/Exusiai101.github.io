@@ -1,0 +1,28 @@
+---
+import PostList from "./PostList.astro";
+import { blog } from "../data/profile";
+import { blogPath, getPosts } from "../lib/posts";
+
+const latest = (await getPosts()).slice(0, 3);
+---
+
+{
+	latest.length > 0 && (
+		<section id="writing" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+			<div class="flex flex-wrap items-baseline justify-between gap-4">
+				<h2 class="display reveal text-3xl text-ink sm:text-4xl">
+					{blog.homeHeading}
+				</h2>
+				<a
+					href={blogPath}
+					class="text-sm font-medium text-accent transition-opacity duration-200 hover:opacity-75"
+				>
+					All posts
+				</a>
+			</div>
+			<div class="mt-10">
+				<PostList posts={latest} />
+			</div>
+		</section>
+	)
+}

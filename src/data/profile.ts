@@ -19,6 +19,13 @@ export const profile = {
   resumeUrl: "#",
 };
 
+export const blog = {
+  title: "Writing",
+  intro: "Notes on web development, AI and reverse engineering.",
+  homeHeading: "Recent writing",
+  empty: "No posts yet.",
+};
+
 export const projects = [
   {
     name: "UWA unit map",

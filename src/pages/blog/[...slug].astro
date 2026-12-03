@@ -1,0 +1,99 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import { profile } from "../../data/profile";
+import {
+	blogPath,
+	formatDate,
+	getPosts,
+	postPath,
+	readingMinutes,
+	type Post,
+} from "../../lib/posts";
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	// The list is newest first, so the older neighbour is the next index.
+	return posts.map((post, index) => ({
+		params: { slug: post.id },
+		props: { post, newer: posts[index - 1], older: posts[index + 1] },
+	}));
+}
+
+interface Props {
+	post: Post;
+	newer?: Post;
+	older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base
+	title={`${post.data.title}, ${profile.name}`}
+	description={post.data.summary}
+>
+	<Nav />
+	<main class="mx-auto min-h-[70vh] max-w-[44rem] px-5 py-14 sm:px-8 sm:py-20">
+		<a
+			href={blogPath}
+			class="text-sm font-medium text-accent transition-opacity duration-200 hover:opacity-75"
+		>
+			&larr; All posts
+		</a>
+
+		<article class="mt-8">
+			<header class="border-b border-line pb-8">
+				<h1 class="display text-4xl text-ink sm:text-5xl">{post.data.title}</h1>
+				<p class="meta mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+					<time datetime={post.data.date.toISOString().slice(0, 10)}>
+						{formatDate(post.data.date)}
+					</time>
+					<span>{readingMinutes(post)} min read</span>
+					{
+						post.data.tags.map((tag) => <span class="uppercase">{tag}</span>)
+					}
+					{
+						post.data.draft && (
+							<span class="tag bg-tag-option-bg text-tag-option-fg">Draft</span>
+						)
+					}
+				</p>
+			</header>
+
+			<div class="prose mt-10">
+				<Content />
+			</div>
+		</article>
+
+		{
+			(older || newer) && (
+				<nav
+					aria-label="More posts"
+					class="mt-16 grid grid-cols-1 gap-6 border-t border-line pt-8 sm:grid-cols-2"
+				>
+					{older && (
+						<a href={postPath(older)} class="group">
+							<span class="meta">&larr; Older</span>
+							<span class="mt-1 block font-serif text-lg text-ink group-hover:text-accent">
+								{older.data.title}
+							</span>
+						</a>
+					)}
+					{newer && (
+						<a href={postPath(newer)} class="group sm:col-start-2 sm:text-right">
+							<span class="meta">Newer &rarr;</span>
+							<span class="mt-1 block font-serif text-lg text-ink group-hover:text-accent">
+								{newer.data.title}
+							</span>
+						</a>
+					)}
+				</nav>
+			)
+		}
+	</main>
+	<Footer />
+</Base>

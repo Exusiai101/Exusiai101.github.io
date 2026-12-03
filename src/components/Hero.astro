@@ -1,6 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
+import { Picture } from "astro:assets";
 import { profile } from "../data/profile";
+import heroImage from "../assets/main_page_image.png";
 ---
 
 <section
@@ -38,13 +40,19 @@ import { profile } from "../data/profile";
 			<figure
 				class="overflow-hidden rounded-[12px] border border-line bg-surface-tint"
 			>
-				<img
-					src={`${import.meta.env.BASE_URL}main_page_image.png`}
+				<!--
+					The LCP element. The source is a 2.2MB PNG, so it goes through
+					astro:assets for AVIF/WebP at the widths it is actually shown at:
+					about 460px in the lg column, up to full width below it.
+				-->
+				<Picture
+					src={heroImage}
 					alt="Exusiai"
-					width="1280"
-					height="1024"
+					formats={["avif", "webp"]}
+					widths={[480, 800, 1280]}
+					sizes="(min-width: 1024px) 460px, 100vw"
 					fetchpriority="high"
-					decoding="async"
+					loading="eager"
 					class="aspect-[4/5] w-full object-cover opacity-95 saturate-[0.75]"
 				/>
 			</figure>

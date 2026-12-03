@@ -101,7 +101,7 @@ const $options = el<HTMLDataListElement>("unit-options");
 const $outside = el<HTMLInputElement>("include-outside");
 const $advisable = el<HTMLInputElement>("include-advisable");
 const $generic = el<HTMLInputElement>("include-generic");
-const $overlay = el<HTMLDivElement>("overlay");
+const $overlay = el<HTMLDialogElement>("overlay");
 const $provenance = el<HTMLSpanElement>("provenance");
 
 const BASE = import.meta.env.BASE_URL;
@@ -122,7 +122,7 @@ function note(kind: "info" | "error", body: string) {
 }
 
 function clearNote() {
-  $status.innerHTML = "";
+  $status.replaceChildren();
 }
 
 // -------------------------------------------------- telling majors apart
@@ -166,7 +166,7 @@ function majorLabel(major: Major, duplicated: Set<string>): string {
 /** One line under the picker naming exactly which major is on screen. */
 function renderMajorMeta(major: Major | null) {
   if (!major) {
-    $majorMeta.innerHTML = "";
+    $majorMeta.replaceChildren();
     return;
   }
   /*
@@ -1374,16 +1374,23 @@ function selectMajor(code: string) {
  * a tap on a node still leads somewhere on a phone.
  */
 function openOverlay() {
-  $overlay.classList.remove("hidden");
-  $overlay.classList.add("flex");
+  // Open first: cytoscape measures its container on mount, and a closed
+  // dialog is display:none.
+  $overlay.showModal();
   el("overlay-detail").append($detail);
   mount(el("cy-mobile"));
   render();
 }
 
 function closeOverlay() {
-  $overlay.classList.add("hidden");
-  $overlay.classList.remove("flex");
+  if ($overlay.open) $overlay.close();
+}
+
+/**
+ * Esc and the back gesture close the dialog without going through
+ * closeOverlay(), so the panel goes home on the dialog's own close event.
+ */
+function restoreDetail() {
   if ($detail.parentElement !== $workspace) $workspace.append($detail);
 }
 
@@ -1506,12 +1513,7 @@ async function main() {
 
   el<HTMLButtonElement>("open-graph").addEventListener("click", openOverlay);
   el<HTMLButtonElement>("close-graph").addEventListener("click", closeOverlay);
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !$overlay.classList.contains("hidden")) {
-      closeOverlay();
-    }
-  });
+  $overlay.addEventListener("close", restoreDetail);
 
   isDesktop.addEventListener("change", () => {
     applyBreakpoint();

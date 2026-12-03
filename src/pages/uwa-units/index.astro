@@ -217,13 +217,16 @@ const github = links.find((link) => link.label === 'GitHub');
       <div id="compact-list" class="grid gap-4"></div>
     </section>
 
-    <!-- Full-screen graph for small viewports -->
-    <div
+    <!--
+      Full-screen graph for small viewports. A native modal dialog, so the
+      browser supplies focus containment, an inert page behind it, Esc and the
+      back gesture, and focus return to the button that opened it. Display is
+      set only through open: - a bare flex would override the closed state.
+    -->
+    <dialog
       id="overlay"
-      class="fixed inset-0 z-50 hidden flex-col bg-canvas"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Prerequisite graph"
+      aria-labelledby="overlay-title"
+      class="m-0 h-dvh max-h-none w-full max-w-none flex-col border-0 bg-canvas p-0 text-ink open:flex"
     >
       <div class="flex items-center justify-between border-b border-line px-4 py-3">
         <span class="meta" id="overlay-title">Prerequisite graph</span>
@@ -255,7 +258,7 @@ const github = links.find((link) => link.label === 'GitHub');
         class="max-h-[42vh] shrink-0 overflow-y-auto border-t border-line bg-surface"
       >
       </div>
-    </div>
+    </dialog>
 
     <footer class="reveal mt-12 border-t border-line pt-6" style="--index:2">
       <p class="meta max-w-[65ch] leading-relaxed">

@@ -9,6 +9,13 @@
   whole page. Light and dark are the same design, not two designs.
 */
 :root {
+  /*
+    Lets native controls and scrollbars follow the OS theme. The tokens below
+    stay as a media-query swap rather than light-dark(): uwa-graph.ts reads them
+    as raw strings for cytoscape, which cannot resolve light-dark().
+  */
+  color-scheme: light dark;
+
   --canvas: #fbfbfa;
   --surface: #ffffff;
   --surface-tint: #f4f4f2;
@@ -85,8 +92,26 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--canvas);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+  Modal dialogs: keep scroll gestures from chaining to the page behind. The
+  backdrop has to be made a scroll container for overscroll-behavior to apply.
+*/
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 body {

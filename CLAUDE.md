@@ -53,7 +53,7 @@ markers. If UWA drops them, `report.json` is what will say so.
 
 ### Generic prerequisites
 
-1106 of the 2715 prerequisite rules name no unit code at all ("any Level 2 ANTH
+1091 of the 2739 prerequisite rules name no unit code at all ("any Level 2 ANTH
 unit", "48 points", "Enrolment in 62510"), so they yield no edge and their units
 would draw as false roots. `scripts/handbook/requirements.mjs` classifies that
 prose into a `genericPrereqs` array on each unit, keyed `unit-set` | `points` |

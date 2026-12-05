@@ -3,9 +3,8 @@ title: "Why my Tello flew on one laptop and not another"
 summary: A drone that connected but never flew on a university laptop, and what replacing djitellopy with my own UDP client taught me about the Tello's protocol.
 date: 2026-10-12
 tags: [Drones, Python, Networking]
-draft: true
+draft: false
 ---
-
 I build the software for a high-school drone competition. Students program a
 DJI Tello, either with Scratch-style blocks or in Python, and the program flies
 it around a cage looking for targets with the camera. Under the hood it is a
@@ -33,11 +32,11 @@ things that no guide I had read mentions.
 
 Everything is UDP, on three ports:
 
-| Port on the laptop | What arrives        | Asked for?                          |
-| ------------------ | ------------------- | ----------------------------------- |
-| whichever sent it  | replies to commands | yes, it answers what we sent        |
-| 8890               | telemetry ("state") | no, pushed about ten times a second |
-| 11111              | H.264 video         | no, pushed once `streamon` is sent  |
+| Port on the laptop | What arrives        | Asked for?                           |
+| ------------------ | ------------------- | ------------------------------------ |
+| whichever sent it  | replies to commands | yes, it answers what we sent         |
+| 8890               | telemetry ("state") | no, pushed about ten times a second  |
+| 11111              | H.264 video         | no, pushed once `streamon` is sent |
 
 You send `command` to `192.168.10.1:8889` to enter SDK mode, then plain text
 like `takeoff`, `forward 50` or `battery?`. The drone answers `ok`, a value, or
@@ -144,9 +143,9 @@ own:
 
 | Between connections                  | Video on the second? |
 | ------------------------------------ | -------------------- |
-| close the socket, send `streamoff`   | no                   |
-| keep the socket, send `streamoff`    | no                   |
-| close the socket, no `streamoff`     | yes                  |
+| close the socket, send `streamoff` | no                   |
+| keep the socket, send `streamoff`  | no                   |
+| close the socket, no `streamoff`   | yes                  |
 
 **Once a Tello has been told `streamoff`, a later `streamon` says `ok` and sends
 nothing, until the drone is restarted.** The client no longer sends

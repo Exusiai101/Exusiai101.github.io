@@ -24,7 +24,9 @@ Mostly independent things:
 - **Blog** - Markdown in `src/content/blog/` (schema in
   `src/content.config.ts`), pages in `src/pages/blog/`, feed at `/rss.xml`.
   Posts with `draft: true` render under `npm run dev` only. Article styling is
-  the `.prose` block in `global.css`.
+  the `.prose` block in `global.css`. ```` ```mermaid ```` fences are drawn in
+  the browser by `src/scripts/mermaid.ts`, which imports the library only on
+  posts that have one.
 - **UWA unit graph** - `src/pages/uwa-units/index.astro` (markup, controls,
   legend) + `src/scripts/uwa-graph.ts` (all behaviour: fetch, cytoscape,
   layout, detail panel). Data is static JSON in `public/uwa-units/`.

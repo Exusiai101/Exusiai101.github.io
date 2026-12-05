@@ -328,6 +328,21 @@ body {
 }
 
 /*
+  Mermaid diagrams (scripts/mermaid.ts). Labels are measured outside .prose, so
+  the article's line height and word breaking must not reach them.
+*/
+.prose .mermaid-diagram {
+  overflow-x: auto;
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+
+.mermaid-diagram svg {
+  display: block;
+  margin-inline: auto;
+}
+
+/*
   Code highlighting. Shiki emits both themes as variables (see astro.config.mjs);
   these rules pick one, following the OS setting like the rest of the palette.
 */

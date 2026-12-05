@@ -24,6 +24,7 @@
     "astro-icon": "^1.2.0",
     "cytoscape": "^3.35.0",
     "cytoscape-dagre": "^4.1.0",
+    "mermaid": "^12.4.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
